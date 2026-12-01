@@ -56,8 +56,8 @@ interface whatItLooksLikeItem {
   title: string;
   description: string;
   top: number;
-  left?: number;
-  right?: number;
+  /** Distance in px from the column edge to the number circle, so every circle sits on the dotted curve. */
+  indent: number;
 }
 
 interface whatItLooksLikeData {
@@ -254,25 +254,25 @@ export const whatItLooksLikeData: whatItLooksLikeData = {
     {
       title: "Welcome",
       description: "Define your goal and preview quest flow",
-      left: 15,
+      indent: 27,
       top: 12,
     },
     {
       title: "Category",
       description: "Choose the category that fits your goal",
-      left: 0,
+      indent: 102,
       top: 38,
     },
     {
       title: "Goal",
       description: "Define one clear, measurable end state",
-      left: 0,
+      indent: 102,
       top: 64,
     },
     {
       title: "Context",
       description: "Describe your state and key barriers",
-      left: 18,
+      indent: 27,
       top: 90,
     },
   ],
@@ -280,25 +280,25 @@ export const whatItLooksLikeData: whatItLooksLikeData = {
     {
       title: "Preferences",
       description: "Share your values, methods, constraints",
-      right: 15,
+      indent: 27,
       top: 12,
     },
     {
       title: "Perspectives",
       description: "Choose expert perspectives for your goal",
-      right: -2,
+      indent: 102,
       top: 38,
     },
     {
       title: "Strategies",
       description: "Review and select appropriate strategies",
-      right: -2,
+      indent: 102,
       top: 64,
     },
     {
       title: "Plan",
       description: "Generate timeline, goals, and habits",
-      right: 18,
+      indent: 27,
       top: 90,
     },
   ],
