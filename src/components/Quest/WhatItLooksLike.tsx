@@ -6,8 +6,7 @@ type WhatItLooksLikeItem = {
   title: string;
   description: string;
   top: number;
-  left?: number;
-  right?: number;
+  indent: number;
 };
 
 type WhatItLooksLikeData = {
@@ -47,8 +46,9 @@ const WhatItLooksLike = ({ data }: { data: WhatItLooksLikeData }) => {
     number: number,
   ) => {
     const isLeft = align === "left";
-    const leftOffset = item.left === undefined ? "auto" : `${item.left}%`;
-    const rightOffset = item.right === undefined ? "auto" : `${item.right}%`;
+    // Anchor each row by its number circle (the left column's circle is on the right, the right
+    // column's on the left) so the circles line up on the dotted curve whatever the text width.
+    const indent = `${item.indent}px`;
     const icon = (
       <Box
         sx={{
@@ -81,17 +81,20 @@ const WhatItLooksLike = ({ data }: { data: WhatItLooksLikeData }) => {
         sx={{
           position: { xs: "static", md: "absolute" },
           top: { md: `${item.top}%` },
-          left: { xs: "auto", md: isLeft ? (leftOffset ?? "auto") : "auto" },
-          right: { xs: "auto", md: isLeft ? "auto" : (rightOffset ?? "auto") },
+          left: { xs: "auto", md: isLeft ? "auto" : indent },
+          right: { xs: "auto", md: isLeft ? indent : "auto" },
           transform: { md: "translateY(-50%)" },
           display: "flex",
           alignItems: "center",
           justifyContent: isLeft
-            ? { xs: "center", md: "flex-end" }
-            : { xs: "center", md: "flex-start" },
+            ? { xs: "flex-start", md: "flex-end" }
+            : { xs: "flex-start", md: "flex-start" },
           gap: 2,
           textAlign: { xs: "left", md: isLeft ? "right" : "left" },
           width: { xs: "100%", md: "auto" },
+          // On mobile every row shares one left edge so the circles form a straight column.
+          maxWidth: { xs: 380, md: "none" },
+          mx: { xs: "auto", md: 0 },
           flexWrap: { xs: "wrap", md: "nowrap" },
         }}
       >
