@@ -1,4 +1,4 @@
 :HL["/start/_next/static/chunks/3_lbt82q1kc3y.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"life-management","h":96,"c":"$Q2"}]]
-0:{"b":"zQEm820QAislEh0TMjUaf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"F8imLgckV_xReFxruDA9t","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
