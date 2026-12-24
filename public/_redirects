@@ -15,4 +15,7 @@ https://links.spiritualdata.org/*  https://ai.batmanhq.duckdns.org/:splat  200
 /start/life-management   /start/life-management/index.html   200
 /start/mentor            /start/mentor/index.html            200
 
+# The new year price page (public/potential/index.html, written by hand). Must stay ABOVE the SPA catch-all.
+/potential               /potential/index.html               200
+
 /* /index.html 200
