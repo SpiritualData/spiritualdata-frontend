@@ -2,6 +2,7 @@ import { Box, Button, Typography, useTheme } from "@mui/material";
 import { fadeInBottom } from "../../styles/animations/FadeInBottom";
 import questBanner from "../../assets/images/products/questSideImage.webp";
 import cAiBanner from "../../assets/images/products/conceptAiBanners.webp";
+import GetAppButton from "./GetAppButton";
 
 type QuestHeroProps = {
   onScrollClick: () => void;
@@ -168,6 +169,8 @@ const ProductHero = ({ onScrollClick, product, content }: QuestHeroProps) => {
           >
             {content.buttonText}
           </Button>
+
+          {product === "quest" && <GetAppButton />}
 
           {/* Bottom Section */}
           <Box>
