@@ -40,14 +40,15 @@ const GetAppButton = () => {
   return (
     <Button
       id="get-app-button"
-      variant="outlined"
+      variant="contained"
       href={link.url}
       target="_blank"
       rel="noopener"
       startIcon={<PhoneIphoneIcon />}
       sx={{
-        borderColor: theme.palette.primary.focus,
-        color: theme.palette.primary.hero,
+        backgroundColor: theme.palette.primary.hero,
+        color: theme.palette.cosmic.primary,
+        "&:hover": { backgroundColor: theme.palette.primary.hero, color: theme.palette.primary.focus },
         borderRadius: 8,
         minHeight: 48,
         px: 4,
