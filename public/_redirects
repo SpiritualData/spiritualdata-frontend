@@ -20,4 +20,8 @@ https://links.spiritualdata.org/*  https://ai.batmanhq.duckdns.org/:splat  200
 # The new year price page (public/potential/index.html, written by hand). Must stay ABOVE the SPA catch-all.
 /potential               /potential/index.html               200
 
+# Short address for the Bring your whole life together in 2027 with Quest YouTube video (approved by Payal, 30 Dec 2026).
+# Forwards to the Quest price page with a YouTube tag. 302: temporary, so the target can change. Must stay ABOVE the SPA catch-all.
+/2027    https://quest.spiritualdata.org/potential?ref=youtube&utm_source=youtube&utm_medium=video&utm_campaign=new-year-2027&utm_content=video-whole-life    302
+
 /* /index.html 200
