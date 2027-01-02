@@ -90,6 +90,24 @@ export function decorateSignUpUrl(url: string, slug: string | null, touch: First
   }
 }
 
+/**
+ * A Google Play link carrying the landing page, visitor id and first-touch tags as the install referrer. Play hands
+ * that string to the Android app on first open, so a sign-up after an install keeps its source. Without it every
+ * such account reads as "android-app" only.
+ */
+export function playStoreUrl(url: string, slug: string | null, touch: FirstTouch, visitor = ""): string {
+  const tags = new URLSearchParams();
+  if (slug) tags.set("ref", "landing-" + slug);
+  if (visitor) tags.set("vid", visitor.slice(0, 64));
+  (Object.keys(touch) as Array<keyof FirstTouch>).forEach((key) => {
+    if (touch[key]) tags.set(key, touch[key]);
+  });
+  if (!tags.toString()) return url;
+  const parsed = new URL(url);
+  parsed.searchParams.set("referrer", tags.toString());
+  return parsed.toString();
+}
+
 /** A link into the Quest app where a person can sign up or sign in: /sign-up, /sign-in or the app's root. */
 export function isQuestEntryUrl(url: string): boolean {
   try {
@@ -195,6 +213,11 @@ export function prepareSignUp(url: string): string {
   const visitor = visitorId();
   if (slug && isLiveHost() && isSignUpUrl(url)) send(buildPayload(slug, visitor, "cta_click", touch));
   return decorateSignUpUrl(url, slug, touch, visitor);
+}
+
+/** The Google Play link for this visit, tagged for the install. */
+export function preparePlayStore(url: string): string {
+  return playStoreUrl(url, pageSlugForPath(window.location.pathname), firstTouch(), visitorId());
 }
 
 let installed = false;
