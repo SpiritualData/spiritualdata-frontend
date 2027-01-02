@@ -12,7 +12,7 @@ export const headerData = {
 export const tiltHeadData = {
   bgText: "Wiki Advocacy",
   title: "Wikipedia Advocacy Initiative",
-  desc: "Wikipedia is one of the most influential sources of knowledge, yet it often dismisses entire fields as pseudoscience without fair evaluation. Our Wikipedia Advocacy Initiative works to correct this imbalance by mobilizing volunteers, advocating policy changes, and preparing credible edits so that valid scientific perspectives are represented.",
+  desc: "Wikipedia is one of the most influential sources of knowledge, yet it often dismisses entire fields as pseudoscience without fair evaluation. Our Wikipedia Advocacy Initiative works to correct this imbalance by teaching volunteers, advocating policy changes, and preparing credible edits so that valid scientific perspectives are represented.",
 };
 
 export const scrollCardsData = [
@@ -32,7 +32,7 @@ export const scrollCardsData = [
   },
   {
     title: "Approach",
-    desc: "We mobilize volunteers to advocate for policy changes such as reforming the False Balance rule which is used as an excuse to exclude expert perspectives that don't denigrate parapsychology. We prepare scientific information, collaborate with Wikipedia editors, and persistently monitor pages to maintain accurate representation.",
+    desc: "We teach volunteers how Wikipedia works and advocate for policy changes such as reforming the False Balance rule which is used as an excuse to exclude expert perspectives that don't denigrate parapsychology. We prepare scientific information, collaborate with Wikipedia editors, and persistently monitor pages to maintain accurate representation.",
     btn: "Join the Advocacy",
     img: scrollimage3,
     link: "https://docs.google.com/forms/d/e/1FAIpQLSf0WTmE0RXZb5XWzRMKSNIUGX2kjqpMSY3aNLsvwH_UZqQJ6A/viewform",
@@ -43,7 +43,7 @@ export const wikipediaDetailsData = [
   {
     id: 1,
     title: "Policy Change",
-    desc: "Advocating for updates to Wikipedia policies like the False Balance rule to allow fair representation of diverse scientific perspectives.",
+    desc: "Asking, in Wikipedia's own policy discussions, for the False Balance rule to be made clearer and applied fairly, so that all sides are represented.",
     secHead: "DETAILS",
     secSubHead1: "WIKIPEDIA",
     secSubHead2: "ADVOCACY",
@@ -51,7 +51,7 @@ export const wikipediaDetailsData = [
   {
     id: 2,
     title: "Volunteer Network",
-    desc: "Recruiting and coordinating volunteers to support edits, debates, and policy requests with credibility and persistence.",
+    desc: "Helping volunteers learn how Wikipedia works: its rules on sources and neutrality, how to suggest a change on a talk page, and how to say openly that they volunteer with us.",
     secHead: "DETAILS",
     secSubHead1: "WIKIPEDIA",
     secSubHead2: "ADVOCACY",
@@ -75,7 +75,7 @@ export const wikipediaDetailsData = [
   {
     id: 5,
     title: "Monitoring & Debate",
-    desc: "Tracking Wikipedia pages, restoring removed edits, and participating in discussions to defend balanced representation.",
+    desc: "Reading how pages on our topics change, and suggesting well-sourced improvements on their talk pages so that all sides are represented. When organized editing breaks Wikipedia's rules, we report it through Wikipedia's own channels. We do all of this openly and within those rules.",
     secHead: "DETAILS",
     secSubHead1: "WIKIPEDIA",
     secSubHead2: "ADVOCACY",
