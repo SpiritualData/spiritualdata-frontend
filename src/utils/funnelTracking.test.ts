@@ -1,7 +1,7 @@
 // Run: npm run test:funnel (bundles with esbuild, runs with node --test). Pure functions only, no browser.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decorateSignUpUrl, isQuestEntryUrl, isSignUpUrl, EMPTY_TOUCH } from "./funnelTracking";
+import { decorateSignUpUrl, isQuestEntryUrl, isSignUpUrl, playStoreUrl, EMPTY_TOUCH } from "./funnelTracking";
 
 const youtube = { ...EMPTY_TOUCH, utm_source: "youtube", utm_medium: "video", utm_campaign: "niche-videos", utm_content: "video-5" };
 
@@ -35,4 +35,20 @@ test("links that are not Quest entry points are left alone", () => {
   }
   assert.equal(isQuestEntryUrl("https://quest.spiritualdata.org/sign-in"), true);
   assert.equal(isSignUpUrl("https://quest.spiritualdata.org/sign-in"), false);
+});
+
+const PLAY = "https://play.google.com/store/apps/details?id=com.spiritualdata.quest";
+
+test("the Google Play link carries the visit's tags as the install referrer", () => {
+  const out = new URL(playStoreUrl(PLAY, "quest-product", youtube, "v1"));
+  assert.equal(out.searchParams.get("id"), "com.spiritualdata.quest");
+  const referrer = new URLSearchParams(out.searchParams.get("referrer") ?? "");
+  assert.equal(referrer.get("ref"), "landing-quest-product");
+  assert.equal(referrer.get("utm_source"), "youtube");
+  assert.equal(referrer.get("utm_content"), "video-5");
+  assert.equal(referrer.get("vid"), "v1");
+});
+
+test("with nothing to carry the Google Play link is unchanged", () => {
+  assert.equal(playStoreUrl(PLAY, null, EMPTY_TOUCH), PLAY);
 });

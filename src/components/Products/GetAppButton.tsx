@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, useTheme } from "@mui/material";
 import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import { preparePlayStore } from "../../utils/funnelTracking";
 
 // The Quest phone app, offered to people visiting on a phone. The iPhone button appears once Apple's
 // public lookup lists the app, so it needs no change on release day.
@@ -10,7 +11,7 @@ const APPLE_ID = "6833307447";
 type StoreLink = { label: string; url: string };
 
 async function storeLink(userAgent: string): Promise<StoreLink | null> {
-  if (/Android/i.test(userAgent)) return { label: "Get the app on Google Play", url: PLAY_URL };
+  if (/Android/i.test(userAgent)) return { label: "Get the app on Google Play", url: preparePlayStore(PLAY_URL) };
   if (!/iPhone|iPad|iPod/.test(userAgent)) return null;
   try {
     const found = await (await fetch(`https://itunes.apple.com/lookup?id=${APPLE_ID}`)).json();
